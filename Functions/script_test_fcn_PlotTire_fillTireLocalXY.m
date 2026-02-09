@@ -1,20 +1,16 @@
-% script_test_fcn_Laps_fillSampleLaps.m
-% tests fcn_Laps_fillSampleLaps.m
+% script_test_fcn_PlotTire_fillTireLocalXY.m
+% tests fcn_PlotTire_fillTireLocalXY.m
 
 % REVISION HISTORY:
 %
-% 2022_04_02 by Sean Brennan, sbrennan@psu.edu
-% - first write of the code
-% 
-% 2025_07_02 by Sean Brennan, sbrennan@psu.edu
-% - updated Path library calls to use paths, not traversals
-% 
-% 2025_07_03 by Sean Brennan, sbrennan@psu.edu
-% - standardized headers on all test scripts
+% 2026_02_08 by Sean Brennan, sbrennan@psu.edu
+% - In script_test_fcn_PlotTire_fillTireLocalXY
+%   % * Wrote the code originally, using script_test_fcn_Laps_break+DataIntoLapIndices
+
 
 % TO-DO:
 %
-% 2025_11_21 by Sean Brennan, sbrennan@psu.edu
+% 2026_02_08 by Sean Brennan, sbrennan@psu.edu
 % - (fill in items here)
 
 
@@ -39,30 +35,61 @@ close all
 close all;
 fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
 
-%% DEMO case: Basic demo
+%% DEMO case: basic example call
 figNum = 10001;
-titleString = sprintf('DEMO case: Basic demo');
+titleString = sprintf('DEMO case: basic example call');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figure(figNum); clf;
 
+% Fill parameters
+tireCodeCharacters = '205/55R16 91V';
+tireParameters = fcn_PlotTire_parseTireSidewallCode(tireCodeCharacters, (-1));
+displayModel = [];
 
-% Call the function to fill in an array of "path" type
-laps_array = fcn_Laps_fillSampleLaps((figNum));
+% Call the function
+cellArrayOfPoints = fcn_PlotTire_fillTireLocalXY(tireParameters, (displayModel), (figNum));
 
 sgtitle(titleString, 'Interpreter','none');
 
-assert(iscell(laps_array));
 % Check variable types
-assert(iscell(laps_array));
+assert(iscell(cellArrayOfPoints));
 
 % Check variable sizes
-Nlaps = 9;
-assert(isequal(Nlaps,length(laps_array))); 
+assert(size(cellArrayOfPoints,1)==1); 
+assert(size(cellArrayOfPoints,2)==1); 
 
 % Check variable values
+% Too many to check
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),figNum));
+
+
+%% Test cases start here. These are very simple, usually trivial
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  _______ ______  _____ _______ _____
+% |__   __|  ____|/ ____|__   __/ ____|
+%    | |  | |__  | (___    | | | (___
+%    | |  |  __|  \___ \   | |  \___ \
+%    | |  | |____ ____) |  | |  ____) |
+%    |_|  |______|_____/   |_| |_____/
+%
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=TESTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 2
+
+% close all;
+% fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
+% 
+% %% TEST case: This one returns nothing since there is no portion of the path in criteria
+% figNum = 20001;
+% titleString = sprintf('TEST case: This one returns nothing since there is no portion of the path in criteria');
+% fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+% figure(figNum); clf;
+
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -87,19 +114,23 @@ figNum = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
 figure(figNum); close(figNum);
 
-% Call the function to fill in an array of "path" type
-laps_array = fcn_Laps_fillSampleLaps(([]));
+% Fill parameters
+tireCodeCharacters = '205/55R16 91V';
+tireParameters = fcn_PlotTire_parseTireSidewallCode(tireCodeCharacters, (-1));
+displayModel = [];
 
-assert(iscell(laps_array));
+% Call the function
+cellArrayOfPoints = fcn_PlotTire_fillTireLocalXY(tireParameters, (displayModel), ([]));
+
 % Check variable types
-assert(iscell(laps_array));
+assert(iscell(cellArrayOfPoints));
 
 % Check variable sizes
-Nlaps = 9;
-assert(isequal(Nlaps,length(laps_array))); 
+assert(size(cellArrayOfPoints,1)==1); 
+assert(size(cellArrayOfPoints,2)==1); 
 
 % Check variable values
-
+% Too many to check
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
@@ -110,18 +141,20 @@ figNum = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, figNum=-1\n',figNum);
 figure(figNum); close(figNum);
 
-% Call the function to fill in an array of "path" type
-laps_array = fcn_Laps_fillSampleLaps((-1));
+% Fill parameters
+tireCodeCharacters = '205/55R16 91V';
+tireParameters = fcn_PlotTire_parseTireSidewallCode(tireCodeCharacters, (-1));
+displayModel = [];
 
-assert(iscell(laps_array));
+% Call the function
+cellArrayOfPoints = fcn_PlotTire_fillTireLocalXY(tireParameters, (displayModel), (-1));
+
 % Check variable types
-assert(iscell(laps_array));
+assert(iscell(cellArrayOfPoints));
 
 % Check variable sizes
-Nlaps = 9;
-assert(isequal(Nlaps,length(laps_array))); 
-
-% Check variable values
+assert(size(cellArrayOfPoints,1)==1); 
+assert(size(cellArrayOfPoints,2)==1); 
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
@@ -134,21 +167,30 @@ fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
 figure(figNum);
 close(figNum);
 
-Niterations = 20;
+% Fill parameters
+tireCodeCharacters = '205/55R16 91V';
+tireParameters = fcn_PlotTire_parseTireSidewallCode(tireCodeCharacters, (-1));
+displayModel = [];
+
+Niterations = 5;
 
 % Do calculation without pre-calculation
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    laps_array = fcn_Laps_fillSampleLaps(([]));
+
+	% Call the function
+	cellArrayOfPoints = fcn_PlotTire_fillTireLocalXY(tireParameters, (displayModel), ([]));
+
 end
 slow_method = toc;
 
 % Do calculation with pre-calculation, FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    laps_array = fcn_Laps_fillSampleLaps((-1));
+
+	% Call the function
+	cellArrayOfPoints = fcn_PlotTire_fillTireLocalXY(tireParameters, (displayModel), (-1));
+
 end
 fast_method = toc;
 
@@ -194,7 +236,7 @@ assert(~any(figHandles==figNum));
 %% Fail conditions
 if 1==0
     %
-    
+        
 end
 
 
@@ -209,7 +251,4 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
-
-
-
 
